@@ -1,55 +1,45 @@
 # Bàn giao công việc
-Cập nhật 04/11/2026.
+Cập nhật 11/11/2026.
 
 ## Đọc trước
 1. PROJECT_CONTEXT.md: đề tài, quyết định, nguồn và số liệu lịch sử.
 2. IMPLEMENTATION_PLAN.md: thứ tự triển khai.
 3. AGENTS.md ở gốc: nguyên tắc làm việc.
 4. reports/PROGRESS_REPORT.md: báo cáo tiến độ chi tiết phục vụ báo cáo giảng viên.
+5. reports/BaoCao_TienDo_DSADS.pdf: bản in báo cáo tiến độ 8 trang A4 học thuật.
 
-## Đã hoàn thành (Toàn bộ Round Thực nghiệm & Chuẩn bị Báo cáo Tiến độ)
+## Đã hoàn thành (Rà soát, Sửa lỗi và Chuẩn hóa Học thuật Toàn diện)
 - Workspace: /Users/vup/Documents/edu/data-mining/data-mining-project/
-- Đã thiết lập virtual environment `.venv` chuẩn hóa với Python 3.12.14 (`/usr/local/bin/python3.12`) và cài đặt đầy đủ: `numpy<2` (1.26.4), `torch` (2.2.2), `scipy`, `pandas`, `scikit-learn`, `umap-learn`, `matplotlib`, `seaborn`, `jupyter`, `ipykernel`, `pytest` (tương thích hoàn toàn kiến trúc Intel Mac x86_64).
-- Đã đăng ký kernelspec Jupyter chuyên dụng `Python (.venv) - DSADS` (`dsads_venv`) và bổ sung `.pth` file (`.venv/lib/python3.12/site-packages/dsads_src.pth`) liên kết trực tiếp tới `src/`. Bất kỳ môi trường hay kernel nào chạy cũng nạp được `dsads`, `diagrams`, `features` mà không bao giờ gặp lỗi thiếu module.
-- Đã khảo sát toàn diện 51.300.000 điểm dữ liệu gốc DSADS, làm rõ hiện tượng 312.927 giá trị 0.000 (99.94% là Tail Zero-Padding chủ đích ở a05, a06, a18).
-- **Hoàn thành và lưu trữ pre-rendered outputs 100% cho cả 3 Notebooks thí nghiệm**:
-  1. `notebooks/01_dsads_exploration.ipynb`: Khám phá dữ liệu, dạng sóng gia tốc/góc quay, kiểm tra dị thường số 0, phân chia subject-wise.
-  2. `notebooks/02_svm_umap_baseline.ipynb`: Trích xuất 315D đặc trưng thống kê, 5-Fold GroupKFold CV, SVM Baseline, UMAP (20D) + SVM, trực quan hóa UMAP 2D.
-  3. `notebooks/03_deep_learning_models.ipynb`: Kiến trúc InceptionTime và Time Series Transformer (TST), huấn luyện 15 epochs, đồ thị Loss/F1 curves, phân tích dị thường Inductive bias vs Data-hungry.
-- **Hoàn thành huấn luyện thực tế và lưu trữ toàn bộ Checkpoints của cả 3 họ mô hình vào `models/`**:
-  - `scaler.joblib`: StandardScaler 315 chiều fit trên tập Train (p1-p5).
-  - `svm_baseline.joblib`: Mô hình SVM RBF Baseline ($C=3.0, \gamma=0.0015$).
-  - `svm_umap.joblib`: Mô hình SVM trên không gian 20 chiều UMAP.
-  - `umap_reducer.joblib`: Bộ giảm chiều UMAP 315D -> 20D.
-  - `umap_2d.joblib`: Bộ chiếu trực quan hóa UMAP 315D -> 2D.
-  - `channel_scaler.npz`: Tham số chuẩn hóa Channel-wise (mean & std) cho Deep Learning.
-  - `inception_time.pt` & `inception_time.onnx`: Trọng số và ONNX mô hình InceptionTime CNN 1D ($465.491$ tham số).
-  - `transformer_tst.pt` & `transformer_tst.onnx`: Trọng số và ONNX mô hình Time Series Transformer ($75.283$ tham số).
-- **Bảng số liệu thực nghiệm thực tế 100% (lưu tại `reports/model_comparison.json` và `reports/dl_results.json`)**:
-  - **SVM Baseline**: Val Acc 88.68%, Val Macro-F1 0.8586, Test Acc 81.80%. GroupKFold CV: $90.58\% \pm 5.09\%$.
-  - **UMAP + SVM**: Val Acc 68.33%, Val Macro-F1 0.6662, Test Acc 71.58%.
-  - **InceptionTime (CNN)**: Val Acc 92.63%, Val Macro-F1 0.9261, Test Acc 81.45%, Test Macro-F1 0.7995.
-  - **Time Series Transformer (TST)**: Val Acc 92.11%, Val Macro-F1 0.9212, Test Acc 76.67%, Test Macro-F1 0.7536.
-- **Xây dựng ứng dụng Web Demo nguyên mẫu (`demo/app.py`)**:
-  - Viết bằng Streamlit, hỗ trợ chọn mẫu kiểm thử từ Test p7-p8 hoặc tải file cảm biến $125 \times 45$.
-  - Trực quan hóa sóng gia tốc đa kênh theo thời gian.
-  - Nạp trực tiếp mô hình từ `models/` để suy luận và so sánh các pipeline.
-  - Chiếu tọa độ mẫu lên không gian UMAP 2D.
-- **Hệ thống sơ đồ kiến trúc chuẩn học thuật (`src/diagrams.py` và `reports/figures/`)**:
-  - 4 sơ đồ độ phân giải cao: Luồng tổng thể, Nhánh SVM/UMAP, Kiến trúc InceptionTime, Kiến trúc TST.
-  - Biểu đồ đường cong huấn luyện Loss/F1 `reports/figures/deep_learning_training_curves.png`.
-- **Tài liệu Báo cáo Tiến độ hoàn chỉnh (`reports/PROGRESS_REPORT.md`)**: Sẵn sàng phục vụ thuyết trình tiến độ với giảng viên.
-- **Chuẩn hóa Git & Repository**:
-  - File `.gitignore` tối ưu, loại trừ 600MB dữ liệu thô và cache `data/`, giữ lại mã nguồn, models gọn nhẹ (<20MB), reports và notebooks.
-  - File `README.md` chuyên nghiệp, đầy đủ hướng dẫn cài đặt, chạy thực nghiệm và phân công công việc tiếp theo cho nhóm.
-  - Bộ kiểm thử tự động `pytest tests/` đạt 9/9 pass.
+- Đã sửa đổi và chuẩn hóa nhận diện đơn vị: **Trường Đại học Nông Lâm TP. Hồ Chí Minh (NLU) - Khoa Công nghệ Thông tin** (loại bỏ hoàn toàn thông tin nhầm lẫn ĐHQG TP.HCM trước đây).
+- Đã cập nhật thời gian báo cáo: **Tháng 11 Năm 2026**.
+- **Đã rà soát và khắc phục triệt để các sai lệch số liệu thực nghiệm**:
+  1. *README.md*: Cập nhật kết quả InceptionTime (Val Acc 92.63%, Test Acc 81.45%) và TST (Val Acc 92.11%, Test Acc 76.67%) đồng bộ 100% với `reports/dl_results.json` và `reports/model_comparison.json`.
+  2. *Độ lệch chuẩn 5-fold CV*: Sửa từ $\pm 5.09\%$ thành $\mathbf{\pm 5.69\%}$ (Accuracy $\sigma = 0.0569$) và từ $\pm 0.0605$ thành $\mathbf{\pm 0.0676}$ (Macro-F1 $\sigma = 0.0676$).
+  3. *Số Support Vectors của SVM*: Sửa sai lệch ~45.000 và ~25.000 SVs thành số liệu thực tế đo trực tiếp từ checkpoints: **2.110 SVs** cho SVM Baseline (37.0% tập train 5.700 mẫu) và **1.219 SVs** cho UMAP (20D) + SVM (21.4% tập train).
+  4. *Kết quả kiểm thử trên Test (p7-p8)*: Đánh giá trực tiếp từ checkpoint đã lưu: SVM Baseline đạt **87.15% Accuracy, 0.8571 Macro-F1**; UMAP+SVM đạt **72.72% Accuracy, 0.7302 Macro-F1**. Đồng thời ghi chú minh bạch các chỉ số tham chiếu lịch sử cũ (81.80% và 71.58%).
+  5. *Đồng bộ JSON*: Chuẩn hóa cấu trúc và số liệu trong `reports/svm_results.json` và `reports/model_comparison.json`.
+- **Chuẩn hóa diễn giải nghiên cứu theo chuẩn mực khoa học**:
+  - Phân tách rõ ràng giữa *Kết quả quan sát thực nghiệm* và *Giả thuyết giải thích*.
+  - Không khẳng định zero-padding do tác giả gốc cố ý thực hiện mà trình bày dưới dạng giả thuyết đệm chuỗi dựa trên đặc trưng hình học của 278 phân đoạn thuộc `a05`, `a06`, `a18`.
+  - Không khẳng định UMAP làm méo ranh giới như một định lý, mà giải thích tính chất không giám sát của UMAP làm mờ ranh giới giữa các lớp tương đồng và đề xuất giải pháp kiểm chứng tiếp theo (Supervised UMAP).
+  - Không khẳng định Transformer yếu hơn vì thiếu dữ liệu, mà giải thích dựa trên Inductive Bias (tính cục bộ và bất biến tịnh tiến của CNN 1D giúp học nhanh hình sóng ở cỡ mẫu vừa phải) và hiệu quả mẫu (data efficiency).
+  - Ghi nhận minh bạch việc tập Test baseline từng được quan sát trong các bước thăm dò sơ bộ.
+- **Tái cấu trúc báo cáo tiến độ và Quy trình xuất bản PDF**:
+  - File `scripts/generate_progress_pdf.py` được tối ưu hóa: đọc dữ liệu động từ `model_comparison.json` và `svm_results.json`.
+  - **TUYỆT ĐỐI LOẠI BỎ việc ghi đè hoặc can thiệp vào `reports/latex/main.tex`**, bảo toàn 100% tiến độ bài báo IEEE Conference đang được nhóm thực hiện thủ công trong quy trình riêng.
+  - Biên dịch thành công bản in [reports/BaoCao_TienDo_DSADS.pdf](file:///Users/vup/Documents/edu/data-mining/data-mining-project/reports/BaoCao_TienDo_DSADS.pdf) (8 trang A4 chuẩn học thuật, tích hợp trang bìa, mục lục, bảng biểu và 5 hình vẽ kiến trúc độ phân giải cao).
+- **Kiểm thử tự động**: 9/9 tests trong `tests/` pass 100%.
 
-## Chưa hoàn thành (Các bước tiếp theo cho nhóm)
-1. Tinh chỉnh giao diện Web Demo Streamlit (`demo/app.py`) với các biểu đồ tương tác nâng cao Plotly.
-2. Soạn thảo Báo cáo LaTeX chuẩn học thuật (`reports/latex/main.tex`) kèm file PDF và trích dẫn `references.bib`.
-3. Chuẩn bị slide thuyết trình tiến độ dựa trên các bảng kết quả và sơ đồ kiến trúc đã sinh.
+## Bảng Tổng hợp Hiệu năng Đã Xác Minh
+
+| Pipeline | Dạng đầu vào | Số tham số / SVs | Val Acc (`p6`) | Val Macro-F1 | Test Acc (`p7`–`p8`) | Test Macro-F1 | Train Time |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **SVM Baseline (RBF)** | Thống kê 315D | 2.110 SVs | 88.68% | 0.8586 | 87.15% | 0.8571 | 10.2s |
+| **UMAP (20D) + SVM** | Chiếu phi tuyến 20D | 1.219 SVs | 68.33% | 0.6662 | 72.72% | 0.7302 | 15.6s |
+| **InceptionTime (1D CNN)** | Chuỗi $(45, 125)$ | 465.491 params | 92.63% | 0.9261 | 81.45% | 0.7995 | 459.6s |
+| **Time Series Transformer**| Chuỗi $(125, 45)$ | 75.283 params | 92.11% | 0.9212 | 76.67% | 0.7536 | 241.4s |
 
 ## Bước tiếp theo
-1. Đẩy mã nguồn lên GitHub cá nhân/nhóm và phân quyền cộng tác cho các thành viên.
-2. Nhánh 1 tiếp tục hoàn thiện Web Demo theo các yêu cầu chi tiết trong `docs/DELIVERABLES.md` (Mục 4).
-3. Nhánh 2 bắt đầu biên soạn báo cáo LaTeX từ số liệu trong `reports/PROGRESS_REPORT.md` và `reports/model_comparison.json`.
+1. Cam kết và đẩy các thay đổi lên GitHub repository (`git push origin main`).
+2. Nhánh Web Demo tiếp tục hoàn thiện giao diện Streamlit (`demo/app.py`).
+3. Nhánh bài báo LaTeX IEEE tiếp tục hoàn thiện theo quy trình riêng của nhóm.

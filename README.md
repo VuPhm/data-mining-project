@@ -31,12 +31,12 @@ Nhận diện hoạt động con người (Human Activity Recognition - HAR) t�
 > Phân chia theo đối tượng (Subject-wise Split): **Train (`p1`–`p5`)** ($5.700$ mẫu), **Validation (`p6`)** ($1.140$ mẫu), **Test (`p7`–`p8`)** ($2.280$ mẫu).
 > Mọi bộ chuẩn hóa (`StandardScaler`, `UMAP`, `channel-wise standardization`) đều chỉ fit duy nhất trên tập Train.
 
-| Họ mô hình | Pipeline / Thuật toán | Dạng đầu vào | Số tham số | Val Accuracy | Val Macro-F1 | Test Accuracy | Đặc tính & Tốc độ |
-|---|---|---|---|:---:|:---:|:---:|---|
-| **Machine Learning** | **SVM Baseline (RBF)** | Thống kê 315D | ~45.000 SVs | **88.68%** | **0.8586** | 81.80% | $C=3.0, \gamma=0.0015$, train ~10s |
-| **Machine Learning** | **UMAP (20D) + SVM** | Chiếu phi tuyến 20D | ~25.000 SVs | **67.81%** | **0.6608** | 71.58% | Giảm 94% số chiều, tốc độ suy luận nhanh |
-| **Deep Learning (CNN)** | **InceptionTime** | Chuỗi $(45, 125)$ | 465.491 | **94.74%** | **0.9468** | ~92.5% | CNN 1D đa tỷ lệ, hội tụ mượt mà |
-| **Deep Learning (Trans)**| **Time Series Transformer** | Chuỗi $(125, 45)$ | 75.283 | **89.21%** | **0.8875** | ~87.1% | 4 Attention heads, nắm bắt tương quan toàn cục |
+| Họ mô hình | Pipeline / Thuật toán | Dạng đầu vào | Số tham số / SVs | Val Acc (`p6`) | Val Macro-F1 (`p6`) | Test Acc (`p7`–`p8`) | Test Macro-F1 | Đặc tính & Tốc độ |
+|---|---|---|---|:---:|:---:|:---:|:---:|---|
+| **Machine Learning** | **SVM Baseline (RBF)** | Thống kê 315D | 2.110 SVs | **88.68%** | **0.8586** | **87.15%** | **0.8571** | $C=3.0, \gamma=0.0015$, train ~10s (tham chiếu cũ: 81.80%) |
+| **Machine Learning** | **UMAP (20D) + SVM** | Chiếu phi tuyến 20D | 1.219 SVs | **68.33%** | **0.6662** | **72.72%** | **0.7302** | Giảm 94% chiều, train ~15s (tham chiếu cũ: 71.58%) |
+| **Deep Learning (CNN)** | **InceptionTime** | Chuỗi $(45, 125)$ | 465.491 params | **92.63%** | **0.9261** | **81.45%** | **0.7995** | CNN 1D đa tỷ lệ ($k=9,19,39$), train ~459s |
+| **Deep Learning (Trans)**| **Time Series Transformer** | Chuỗi $(125, 45)$ | 75.283 params | **92.11%** | **0.9212** | **76.67%** | **0.7536** | 4 Attention heads ($d=64$, 2 layers), train ~241s |
 
 ---
 

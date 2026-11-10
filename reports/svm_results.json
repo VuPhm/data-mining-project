@@ -3,14 +3,31 @@
     "accuracy_mean": 0.9057894736842105,
     "accuracy_std": 0.05687769624332265,
     "macro_f1_mean": 0.8905008072314752,
-    "macro_f1_std": 0.0676122065854307
+    "macro_f1_std": 0.0676122065854307,
+    "note": "5-Fold GroupKFold CV trên tập Train (p1-p5)"
   },
   "val_svm_baseline": {
     "accuracy": 0.8868421052631579,
-    "macro_f1": 0.8586401044183607
+    "macro_f1": 0.8586401044183607,
+    "support_vectors": 2110,
+    "train_time_seconds": 10.2
   },
   "val_svm_umap": {
     "accuracy": 0.6833333333333333,
-    "macro_f1": 0.6661844257776384
+    "macro_f1": 0.6661844257776384,
+    "support_vectors": 1219,
+    "train_time_seconds": 15.6
+  },
+  "test_svm_baseline": {
+    "accuracy": 0.8714912280701754,
+    "macro_f1": 0.8570952613840224,
+    "historical_accuracy_reference": 0.818,
+    "note": "Kiểm thử trên đối tượng chưa huấn luyện (p7-p8)"
+  },
+  "test_svm_umap": {
+    "accuracy": 0.7271929824561404,
+    "macro_f1": 0.7302489024130088,
+    "historical_accuracy_reference": 0.7158,
+    "note": "Kiểm thử trên đối tượng chưa huấn luyện (p7-p8)"
   }
 }
