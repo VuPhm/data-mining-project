@@ -1,5 +1,5 @@
 # Bàn giao công việc
-Cập nhật 11/11/2026.
+Cập nhật 02/12/2026.
 
 ## Đọc trước
 1. PROJECT_CONTEXT.md: đề tài, quyết định, nguồn và số liệu lịch sử.
@@ -40,6 +40,5 @@ Cập nhật 11/11/2026.
 | **Time Series Transformer**| Chuỗi $(125, 45)$ | 75.283 params | 92.11% | 0.9212 | 76.67% | 0.7536 | 241.4s |
 
 ## Bước tiếp theo
-1. Cam kết và đẩy các thay đổi lên GitHub repository (`git push origin main`).
-2. Nhánh Web Demo tiếp tục hoàn thiện giao diện Streamlit (`demo/app.py`).
-3. Nhánh bài báo LaTeX IEEE tiếp tục hoàn thiện theo quy trình riêng của nhóm.
+1. Nhánh Web Demo (`demo/app.py`) đã hoàn thiện đủ 4 pipeline (SVM Baseline, UMAP+SVM, InceptionTime, TST), đồng bộ preprocessing `src/features.py`, ánh xạ nhãn theo `colab/DSADS_HAR_Colab.ipynb`, giải thích độ tin cậy (Softmax vs SVM decision_function) và biểu đồ UMAP 2D; đã cập nhật `requirements.txt` (`pyarrow<18`, `streamlit`).
+2. Đã bổ sung `src/paper_export.py` và khung thư mục `paper/` (`IEEEtran.cls`, `figures/`, `sections/`, `tables/`) phục vụ xuất hình/bảng LaTeX; tiếp tục hoàn thiện bài báo IEEE Conference theo quy trình riêng của nhóm.

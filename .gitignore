@@ -39,3 +39,19 @@ data/*.zip
 # Tệp tạm và sandbox
 scratch/
 tmp/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bcf
+*.run.xml
+
+# Tài liệu ghi chú cá nhân về môn học / giảng viên (không push)
+AGY_DATA_MINING_MASTER_HANDOFF.md

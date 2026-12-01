@@ -11,3 +11,5 @@ ipykernel
 pytest
 torch
 onnx<1.17
+pyarrow<18
+streamlit
